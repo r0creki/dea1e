@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scripts Secure | Protected Access Only</title>
+    <meta name="description" content="Secure script hosting with anti-skid protection">
+    <meta name="robots" content="noindex, nofollow">
+    <style>
+        /* CSS Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        /* Main Styles */
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #f8fafc;
+            line-height: 1.6;
+        }
+        
+        .container {
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 50px;
+            max-width: 900px;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 
+                0 20px 25px -5px rgba(0, 0, 0, 0.5),
+                0 10px 10px -5px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ef4444, #f97316, #10b981, #3b82f6);
+            z-index: 1;
+        }
+        
+        /* Header Styles */
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            padding-top: 20px;
+        }
+        
+        .security-badge {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+        
+        .warning-icon {
+            font-size: 100px;
+            color: #ef4444;
+            margin-bottom: 25px;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 10px 20px rgba(239, 68, 68, 0.3));
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #ef4444, #f97316);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+        
+        /* Content Styles */
+        .content {
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 18px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+        }
+        
+        .content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #3b82f6, #8b5cf6);
+            border-radius: 18px 0 0 18px;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            color: #f1f5f9;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        h2::before {
+            content: '⚠️';
+            font-size: 1.5rem;
+        }
+        
+        .description {
+            color: #cbd5e1;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+        
+        .highlight {
+            background: linear-gradient(90deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1));
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin: 25px 0;
+            border-left: 4px solid #8b5cf6;
+        }
+        
+        /* Code Container */
+        .code-container {
+            background: #0f172a;
+            border-radius: 14px;
+            padding: 30px;
+            margin: 25px 0;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .code-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.02) 50%, transparent 70%);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .code-title {
+            font-weight: 600;
+            color: #60a5fa;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .copy-btn {
+            background: rgba(59, 130, 246, 0.2);
+            color: #60a5fa;
+            border: 1px solid rgba(59, 130, 246, 0.4);
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .copy-btn:hover {
+            background: rgba(59, 130, 246, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .code {
+            font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+            font-size: 1rem;
+            color: #10b981;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        
+        .code-comment {
+            color: #64748b;
+        }
+        
+        .code-string {
+            color: #f472b6;
+        }
+        
+        /* Security Features */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(59, 130, 246, 0.3);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .feature-icon {
+            font-size: 36px;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.2rem;
+            color: #f1f5f9;
+            margin-bottom: 12px;
+        }
+        
+        .feature-card p {
+            color: #94a3b8;
+            font-size: 0.95rem;
+        }
+        
+        /* Warning Box */
+        .warning-box {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(234, 179, 8, 0.1));
+            border-left: 4px solid #ef4444;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 30px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        
+        .warning-icon-small {
+            font-size: 24px;
+            color: #ef4444;
+            flex-shrink: 0;
+        }
+        
+        .warning-content h4 {
+            color: #fca5a5;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .warning-content p {
+            color: #fecaca;
+            font-size: 0.95rem;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .footer-link {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .footer-link:hover {
+            color: #60a5fa;
+        }
+        
+        .access-code {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-family: 'JetBrains Mono', monospace;
+            color: #60a5fa;
+            font-size: 0.85rem;
+            border: 1px dashed rgba(96, 165, 250, 0.3);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+                border-radius: 20px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .content {
+                padding: 25px;
+            }
+            
+            .code-container {
+                padding: 20px;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .security-badge {
+                position: relative;
+                top: 0;
+                right: 0;
+                margin: 0 auto 20px;
+                width: fit-content;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .warning-icon {
+                font-size: 70px;
+            }
+            
+            .code {
+                font-size: 0.9rem;
+            }
+        }
+        
+        /* Animation for page load */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .container {
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        /* Glow effect */
+        .glow {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.2), transparent 70%);
+            filter: blur(40px);
+            z-index: -1;
+            top: -100px;
+            right: -100px;
+        }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="glow"></div>
+    
+    <div class="container">
+        <div class="header">
+            <div class="security-badge">
+                <i class="fas fa-shield-alt"></i>
+                SECURE CONNECTION
+            </div>
+            
+            <div class="warning-icon">
+                <i class="fas fa-ban"></i>
+            </div>
+            
+            <h1>ACCESS RESTRICTED</h1>
+            <p class="subtitle">This area is protected and requires proper authorization</p>
+        </div>
+        
+        <div class="content">
+            <h2>Important Information</h2>
+            <p class="description">
+                This website serves as a secure gateway for script execution via Roblox only. 
+                Direct access to the source code is not permitted through web browsers.
+            </p>
+            
+            <div class="highlight">
+                <p>
+                    <i class="fas fa-info-circle"></i>
+                    The actual script is hosted securely and can only be accessed through authorized Roblox executors.
+                </p>
+            </div>
+            
+            <div class="code-container">
+                <div class="code-header">
+                    <div class="code-title">
+                        <i class="fas fa-code"></i>
+                        Usage in Roblox Executor
+                    </div>
+                    <button class="copy-btn" onclick="copyCode()">
+                        <i class="far fa-copy"></i>
+                        Copy Code
+                    </button>
+                </div>
+                <pre class="code"><span class="code-comment">-- Load the secure script via our protected gateway</span>
+loadstring(game:HttpGet("<span class="code-string">https://scripts-secure.vercel.app</span>"))()
+
+<span class="code-comment">-- This will execute the actual script from the secure source</span>
+<span class="code-comment">-- Direct access to source code is blocked for security</span></pre>
+            </div>
+            
+            <div class="warning-box">
+                <div class="warning-icon-small">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="warning-content">
+                    <h4>Security Notice</h4>
+                    <p>
+                        This script is protected against unauthorized access and code theft (anti-skid). 
+                        Attempting to access the source directly will result in access denial. 
+                        Please use the provided executor code for proper functionality.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon" style="color: #10b981;">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <h3>Enhanced Security</h3>
+                <p>Multi-layer protection with request validation and access control.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon" style="color: #3b82f6;">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3>Fast Execution</h3>
+                <p>Direct loading from secure sources with minimal overhead.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon" style="color: #f59e0b;">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <h3>Anti-Skid Protection</h3>
+                <p>Advanced protection against code theft and unauthorized copying.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon" style="color: #8b5cf6;">
+                    <i class="fas fa-sync-alt"></i>
+                </div>
+                <h3>Auto Updates</h3>
+                <p>Always get the latest version without changing your executor code.</p>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2024 Scripts Secure | Secure Script Hosting Service</p>
+            <p>For authorized Roblox usage only. All rights reserved.</p>
+            
+            <div class="footer-links">
+                <a href="#" class="footer-link" onclick="return false;">
+                    <i class="fas fa-question-circle"></i>
+                    Help & Support
+                </a>
+                <a href="#" class="footer-link" onclick="return false;">
+                    <i class="fas fa-file-contract"></i>
+                    Terms of Service
+                </a>
+                <a href="#" class="footer-link" onclick="return false;">
+                    <i class="fas fa-shield-alt"></i>
+                    Privacy Policy
+                </a>
+            </div>
+            
+            <div class="access-code">
+                Access Endpoint: https://scripts-secure.vercel.app
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Copy code to clipboard
+        function copyCode() {
+            const code = 'loadstring(game:HttpGet("https://scripts-secure.vercel.app"))()';
+            navigator.clipboard.writeText(code).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                btn.style.background = 'rgba(16, 185, 129, 0.2)';
+                btn.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+                btn.style.color = '#10b981';
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.style.background = 'rgba(59, 130, 246, 0.2)';
+                    btn.style.borderColor = 'rgba(59, 130, 246, 0.4)';
+                    btn.style.color = '#60a5fa';
+                }, 2000);
+            });
+        }
+        
+        // Add some interactive effects
+        document.addEventListener('DOMContentLoaded', () => {
+            // Animate feature cards on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe feature cards
+            document.querySelectorAll('.feature-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+            
+            // Add click effect to buttons
+            document.querySelectorAll('button').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    const ripple = document.createElement('span');
+                    const rect = this.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    const x = e.clientX - rect.left - size / 2;
+                    const y = e.clientY - rect.top - size / 2;
+                    
+                    ripple.style.cssText = `
+                        position: absolute;
+                        border-radius: 50%;
+                        background: rgba(255, 255, 255, 0.3);
+                        transform: scale(0);
+                        animation: ripple 0.6s linear;
+                        width: ${size}px;
+                        height: ${size}px;
+                        top: ${y}px;
+                        left: ${x}px;
+                        pointer-events: none;
+                    `;
+                    
+                    this.appendChild(ripple);
+                    
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 600);
+                });
+            });
+            
+            // Add keyframe for ripple effect
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes ripple {
+                    to {
+                        transform: scale(4);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>
